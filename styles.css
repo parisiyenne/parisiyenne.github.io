@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --desktop: #008080;
+  --surface: #c0c0c0;
+  --surface-light: #ffffff;
+  --surface-dark: #808080;
+  --navy: #000080;
+  --ink: #111111;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--desktop);
+  color: var(--ink);
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  line-height: 1.5;
+}
+
+button, a { font: inherit; }
+
+a { color: #0000ee; }
+
+.desktop-shell { width: min(1100px, calc(100% - 32px)); margin: 32px auto; }
+
+.window {
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 2px solid;
+  border-color: var(--surface-light) var(--surface-dark) var(--surface-dark) var(--surface-light);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 3px 6px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+.window-controls { display: flex; gap: 3px; }
+.window-controls button { width: 22px; height: 20px; padding: 0; border: 2px solid; border-color: #fff #404040 #404040 #fff; background: var(--surface); color: #000; line-height: 14px; }
+.window-controls button:focus-visible, a:focus-visible { outline: 2px dotted #ff0; outline-offset: 2px; }
+
+.menu-bar { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 7px 10px; border-bottom: 2px solid var(--surface-dark); background: var(--surface); }
+.menu-bar a { color: #000; text-decoration: none; }
+.menu-bar a:hover, .menu-bar a:focus-visible { text-decoration: underline; }
+
+.hero-content, .window-content { padding: 24px; }
+.hero-content { min-height: 230px; display: grid; align-content: center; background: #d9e8e8; }
+.eyebrow { margin: 0 0 8px; font-size: .8rem; letter-spacing: .12em; }
+h1, h2, p { margin-top: 0; }
+
+.content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.window--wide { grid-column: 1 / -1; }
+.game-placeholder { border: 2px inset var(--surface); background: #111; color: #fff; }
+
+@media (max-width: 768px) {
+  .desktop-shell { width: min(100% - 20px, 640px); margin: 20px auto; }
+  .content-grid { grid-template-columns: 1fr; gap: 14px; }
+  .window--wide { grid-column: auto; }
+}
+
+@media (max-width: 375px) {
+  .desktop-shell { width: calc(100% - 12px); margin: 12px auto; }
+  .menu-bar { gap: 4px 12px; }
+  .hero-content, .window-content { padding: 16px; }
+  h1 { font-size: 1.5rem; }
+}

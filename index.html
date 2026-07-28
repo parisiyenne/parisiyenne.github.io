@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parisiyenne의 프로페셔널 포트폴리오">
+  <title>Parisiyenne.exe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="desktop-shell">
+    <header class="window window--hero">
+      <div class="title-bar">
+        <span>Parisiyenne.exe</span>
+        <div class="window-controls" aria-label="창 제어">
+          <button type="button" aria-label="최소화">_</button>
+          <button type="button" aria-label="최대화">□</button>
+          <button type="button" aria-label="닫기">×</button>
+        </div>
+      </div>
+      <nav class="menu-bar" aria-label="주 메뉴">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="#games">Games</a>
+      </nav>
+      <div class="hero-content" id="home">
+        <p class="eyebrow">WELCOME.TXT</p>
+        <h1>안녕하세요, 반갑습니다.</h1>
+        <p>프로페셔널 포트폴리오를 준비 중입니다.</p>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="window" id="about">
+        <div class="title-bar"><span>About</span></div>
+        <div class="window-content"><p>프로필 자료가 준비되면 이곳에 소개를 추가합니다.</p></div>
+      </section>
+      <section class="window" id="projects">
+        <div class="title-bar"><span>Projects</span></div>
+        <div class="window-content"><p>프로젝트 정보가 준비되면 이곳에 정리합니다.</p></div>
+      </section>
+      <section class="window window--wide" id="games">
+        <div class="title-bar"><span>Games</span></div>
+        <div class="window-content game-placeholder">
+          <h2>지렁이 게임</h2>
+          <p>게임 영역을 준비 중입니다. 키보드와 모바일 터치 조작을 지원할 예정입니다.</p>
+        </div>
+      </section>
+      <section class="window window--wide" id="contact">
+        <div class="title-bar"><span>Contact</span></div>
+        <div class="window-content"><p>공개할 연락처가 정해지면 이곳에 추가합니다.</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
