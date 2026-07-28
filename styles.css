@@ -53,20 +53,35 @@ a { color: #0000ee; }
 .menu-bar { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 7px 10px; border-bottom: 2px solid var(--surface-dark); background: var(--surface); }
 .menu-bar a { color: #000; text-decoration: none; }
 .menu-bar a:hover, .menu-bar a:focus-visible { text-decoration: underline; }
+.menu-toggle { display: none; margin: 6px 10px; padding: 3px 12px; border: 2px solid; border-color: #fff #404040 #404040 #fff; background: var(--surface); }
 
 .hero-content, .window-content { padding: 24px; }
 .hero-content { min-height: 230px; display: grid; align-content: center; background: #d9e8e8; }
 .eyebrow { margin: 0 0 8px; font-size: .8rem; letter-spacing: .12em; }
 h1, h2, p { margin-top: 0; }
+.muted { color: #404040; font-size: .9rem; }
 
 .content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .window--wide { grid-column: 1 / -1; }
-.game-placeholder { border: 2px inset var(--surface); background: #111; color: #fff; }
+.game-panel { border: 2px inset var(--surface); background: #111; color: #fff; }
+.game-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.game-heading h2, .game-heading p { margin-bottom: 6px; }
+.scoreboard { display: flex; gap: 12px; color: #ff0; font-family: monospace; }
+.game-status { min-height: 24px; color: #ff0; }
+#game-canvas { display: block; width: min(100%, 480px); height: auto; margin: 12px auto; background: #061006; border: 2px inset #808080; image-rendering: pixelated; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.game-actions button, .touch-controls button { min-width: 44px; min-height: 36px; padding: 6px 14px; border: 2px solid; border-color: #fff #404040 #404040 #fff; background: var(--surface); color: #000; }
+.game-actions button:disabled { color: #808080; }
+.touch-controls { display: grid; justify-items: center; gap: 4px; margin-top: 12px; }
+.touch-controls div { display: flex; gap: 4px; }
 
 @media (max-width: 768px) {
   .desktop-shell { width: min(100% - 20px, 640px); margin: 20px auto; }
   .content-grid { grid-template-columns: 1fr; gap: 14px; }
   .window--wide { grid-column: auto; }
+  .menu-toggle { display: block; }
+  .menu-bar { display: none; }
+  .menu-bar.is-open { display: flex; }
 }
 
 @media (max-width: 375px) {
@@ -74,4 +89,6 @@ h1, h2, p { margin-top: 0; }
   .menu-bar { gap: 4px 12px; }
   .hero-content, .window-content { padding: 16px; }
   h1 { font-size: 1.5rem; }
+  .game-heading { display: block; }
+  .scoreboard { margin-top: 12px; }
 }

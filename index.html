@@ -18,10 +18,13 @@
           <button type="button" aria-label="닫기">×</button>
         </div>
       </div>
-      <nav class="menu-bar" aria-label="주 메뉴">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="menu-bar" id="site-nav" aria-label="주 메뉴">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
         <a href="#contact">Contact</a>
         <a href="#games">Games</a>
       </nav>
@@ -35,7 +38,11 @@
     <main class="content-grid">
       <section class="window" id="about">
         <div class="title-bar"><span>About</span></div>
-        <div class="window-content"><p>프로필 자료가 준비되면 이곳에 소개를 추가합니다.</p></div>
+        <div class="window-content"><p>프로필 자료가 준비되면 이곳에 소개를 추가합니다.</p><p class="muted">현재 공개 프로필 자료 없음 · [사람 확인 필요]</p></div>
+      </section>
+      <section class="window" id="experience">
+        <div class="title-bar"><span>Experience</span></div>
+        <div class="window-content"><p>경력 정보가 제공되면 이곳에 정리합니다.</p><p class="muted">확인 가능한 경력 자료 없음 · [사람 확인 필요]</p></div>
       </section>
       <section class="window" id="projects">
         <div class="title-bar"><span>Projects</span></div>
@@ -43,17 +50,35 @@
       </section>
       <section class="window window--wide" id="games">
         <div class="title-bar"><span>Games</span></div>
-        <div class="window-content game-placeholder">
-          <h2>지렁이 게임</h2>
-          <p>게임 영역을 준비 중입니다. 키보드와 모바일 터치 조작을 지원할 예정입니다.</p>
+        <div class="window-content game-panel">
+          <div class="game-heading">
+            <div><h2>지렁이 게임</h2><p>방향키 또는 WASD로 이동하세요.</p></div>
+            <div class="scoreboard" aria-live="polite"><span>Score <strong id="score">0</strong></span><span>Best <strong id="high-score">0</strong></span></div>
+          </div>
+          <p id="game-status" class="game-status">시작 버튼을 눌러 게임을 시작하세요.</p>
+          <canvas id="game-canvas" width="480" height="320" aria-label="지렁이 게임 보드"></canvas>
+          <div class="game-actions">
+            <button id="start-game" type="button">시작</button>
+            <button id="pause-game" type="button" disabled>일시정지</button>
+            <button id="restart-game" type="button">재시작</button>
+          </div>
+          <div class="touch-controls" aria-label="모바일 방향 버튼">
+            <button type="button" data-direction="up" aria-label="위">▲</button>
+            <div><button type="button" data-direction="left" aria-label="왼쪽">◀</button><button type="button" data-direction="down" aria-label="아래">▼</button><button type="button" data-direction="right" aria-label="오른쪽">▶</button></div>
+          </div>
         </div>
       </section>
       <section class="window window--wide" id="contact">
         <div class="title-bar"><span>Contact</span></div>
         <div class="window-content"><p>공개할 연락처가 정해지면 이곳에 추가합니다.</p></div>
       </section>
+      <section class="window window--wide" id="research">
+        <div class="title-bar"><span>Research</span></div>
+        <div class="window-content"><p>연구·관심 분야가 제공되면 이곳에 정리합니다.</p><p class="muted">확인 가능한 연구 자료 없음 · [사람 확인 필요]</p></div>
+      </section>
     </main>
   </div>
   <script src="script.js" defer></script>
+  <script src="game.js" defer></script>
 </body>
 </html>
